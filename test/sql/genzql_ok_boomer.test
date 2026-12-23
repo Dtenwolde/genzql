@@ -1,0 +1,170 @@
+# name: test/sql/genzql_ok_boomer.test
+# description: The genzql dialect rejects standard SQL phrases
+# group: [sql]
+
+require genzql
+
+statement ok
+SET current_dialect='genzql';
+
+query I
+slay x * 2 its giving y outta range(3) t(x) lowkey x = 1;
+----
+2
+
+query I
+slay count(*) outta range(3);
+----
+3
+
+statement error
+SELECT 1;
+----
+ok boomer. "SELECT" is cheugy, it's "slay" now
+
+statement error
+slay 1 AS x;
+----
+ok boomer. "AS" is cheugy, it's "its giving" now
+
+statement error
+slay x outta range(3) t(x) tier list x DESC;
+----
+ok boomer. "DESC" is cheugy, it's "fell off" now
+
+statement error
+slay count(*) outta range(3) t(x) group by hundo p;
+----
+ok boomer. "group by" is cheugy, it's "squad up" now
+
+statement error
+slay ඞ outta range(3) a LEFT JOIN range(3) b matching energy based;
+----
+ok boomer. "LEFT" is cheugy, it's "situationship" now
+
+statement error
+manifest squad t(a INTEGER);
+----
+ok boomer. "INTEGER" is cheugy, it's "normie" now
+
+statement ok
+manifest squad t(a normie);
+
+statement error
+DROP TABLE t;
+----
+ok boomer. "DROP" is cheugy, it's "cancel" now
+
+statement error
+FROM t;
+----
+ok boomer.
+
+statement error
+WITH a AS (SELECT 1) SELECT * FROM a;
+----
+ok boomer.
+
+statement error
+VALUES (1);
+----
+ok boomer.
+
+statement error
+INSERT INTO t VALUES (1);
+----
+ok boomer.
+
+statement error
+UPDATE t SET a = 1;
+----
+ok boomer.
+
+statement error
+DELETE FROM t;
+----
+ok boomer.
+
+statement error
+MERGE INTO t USING t s ON t.a = s.a WHEN MATCHED THEN DELETE;
+----
+ok boomer.
+
+statement error
+ALTER TABLE t ADD COLUMN b INTEGER;
+----
+ok boomer.
+
+statement error
+TRUNCATE t;
+----
+ok boomer.
+
+statement error
+SHOW TABLES;
+----
+ok boomer.
+
+statement error
+DESCRIBE t;
+----
+ok boomer.
+
+statement error
+SUMMARIZE t;
+----
+ok boomer.
+
+statement error
+EXPLAIN slay 1;
+----
+ok boomer.
+
+statement error
+START TRANSACTION;
+----
+ok boomer.
+
+statement error
+COMMIT;
+----
+ok boomer.
+
+statement error
+ABORT;
+----
+ok boomer.
+
+statement error
+USE main;
+----
+ok boomer.
+
+statement error
+slay CAST(1 its giving normie);
+----
+ok boomer.
+
+statement error
+slay 1 WHERE based;
+----
+ok boomer.
+
+statement error
+slay 1 lowkey 1 IN (1);
+----
+ok boomer.
+
+statement error
+slay NULL;
+----
+ok boomer.
+
+# there is a way back
+statement ok
+RESET current_dialect;
+
+query I
+SELECT 1;
+----
+1

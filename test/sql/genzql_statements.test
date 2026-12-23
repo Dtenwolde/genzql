@@ -1,0 +1,221 @@
+# name: test/sql/genzql_statements.test
+# description: Statements other than queries in the genzql dialect
+# group: [sql]
+
+require genzql
+
+statement ok
+SET current_dialect='genzql';
+
+statement ok
+manifest squad unless its canon t (a normie main character, b tea basic 'npc', c drip built different, boundary positive vibe check (a mogs 0));
+
+statement error
+yeet into t receipts (-1, 'x', 1);
+----
+Constraint Error
+
+query ITR
+yeet into t (a, c) receipts (1, 1.5), (2, 2.5) spill ඞ;
+----
+1	npc	1.5
+2	npc	2.5
+
+statement error
+yeet into t (a) receipts (1);
+----
+Constraint Error
+
+statement ok
+yeet into t (a) receipts (1) on beef stay unbothered;
+
+query IT
+yeet into t (a, b) receipts (1, 'glowed up') on beef (a) do glow up be like b = excluded.b spill a, b;
+----
+1	glowed up
+
+query IT
+glow up t be like b = 'era' lowkey a literally 2 spill a, b;
+----
+2	era
+
+statement ok
+soft launch;
+
+query I
+yeet outta t lowkey a literally 1 spill a;
+----
+1
+
+statement ok
+yeet outta t;
+
+statement ok
+nvm;
+
+query I
+slay count(*) outta t;
+----
+2
+
+statement ok
+soft launch;
+
+statement ok
+yeet outta t lowkey a = 1;
+
+statement ok
+hard launch;
+
+query I
+slay count(*) outta t;
+----
+1
+
+statement ok
+manifest rebrand pov v its giving slay a outta t;
+
+statement ok
+manifest rebrand life hack double_it(x) its giving x * 2;
+
+query II
+slay a, double_it(a) outta v;
+----
+2	4
+
+statement ok
+manifest finsta squad tmp its giving slay 1 its giving x;
+
+statement ok
+manifest group chat work;
+
+statement ok
+in my work era;
+
+query T
+slay current_schema();
+----
+work
+
+statement ok
+in my main;
+
+query T
+slay current_schema();
+----
+main
+
+statement ok
+sus crush = 'alex';
+
+query T
+slay getvariable('crush');
+----
+alex
+
+statement ok
+sus crush be like 'sam'; sus "ex" literally 5 + 1
+
+query TI
+slay getvariable('crush'), getvariable('ex');
+----
+sam	6
+
+# anywhere else it is a name
+query I
+slay sus outta (slay 1 its giving sus) lowkey sus literally 1;
+----
+1
+
+query I
+slay name outta (who all over there) lowkey name literally 't';
+----
+t
+
+query TT
+slay column_name, column_type outta (spill the tea on t) tier list column_name;
+----
+a	INTEGER
+b	VARCHAR
+c	DOUBLE
+
+statement ok
+tldr t;
+
+query I
+slay name outta (lemme see tables) lowkey name literally 't';
+----
+t
+
+statement ok
+rizz up squad t add column d normie;
+
+statement ok
+rizz up squad t rizz up d be like basic 5;
+
+statement ok
+link up with t sharing (slay 2 its giving a collab slay 3) s matching energy t.a literally s.a mood reciprocated its giving glow up be like b = 'merged' mood aint reciprocated its giving yeet (a, b) receipts (s.a, 'new');
+
+query ITI
+slay a, b, d outta t tier list a;
+----
+2	merged	NULL
+3	new	5
+
+statement ok
+yap slay 1;
+
+statement ok
+meal prep q its giving slay $1 + 1;
+
+query I
+serve q(1);
+----
+2
+
+statement ok
+ghost q;
+
+statement ok
+manifest squad snack its giving slay 1 its giving x;
+
+statement ok
+ate snack;
+
+query I
+slay count(*) outta snack;
+----
+0
+
+statement ok
+yeet into snack receipts (1);
+
+statement ok
+ate snack and left no crumbs;
+
+query I
+slay count(*) outta snack;
+----
+0
+
+statement ok
+ratio t;
+
+query I
+slay count(*) outta t;
+----
+0
+
+statement ok
+cancel pov v;
+
+statement ok
+cancel squad if its canon t;
+
+statement ok
+cancel squad if its canon t;
+
+statement error
+slay ඞ outta t;
+----
+Table with name t does not exist

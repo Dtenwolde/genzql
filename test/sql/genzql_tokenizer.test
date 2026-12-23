@@ -1,0 +1,120 @@
+# name: test/sql/genzql_tokenizer.test
+# description: Filler words, emojis, comments and 6-7 in the genzql dialect
+# group: [sql]
+
+require genzql
+
+statement ok
+SET current_dialect='genzql';
+
+# filler words mean nothing
+query I
+slay bestie 1 ngl its giving x fr ong deadass;
+----
+1
+
+query I
+HUSS huss huss slay 1 huss huss huss + 1 its giving x huss huss huss;
+----
+2
+
+query I
+slay "huss" outta (slay 5 its giving "huss") t;
+----
+5
+
+query T
+slay yassify('SELECT huss FROM t');
+----
+slay "huss" outta t
+
+# next to a dot or in quotes they are names
+query II
+slay t.bestie, "bro" outta (slay 1 its giving "bestie", 2 its giving "bro") t;
+----
+1	2
+
+query II
+slay 'no cap bestie ✨' its giving a, '6-7' its giving b;
+----
+no cap bestie ✨	6-7
+
+# emojis
+query I
+✨slay✨ 👏 42 👏🏽 its giving x 😭💀;
+----
+42
+
+query I
+💅 42;
+----
+42
+
+query T
+slay '✨💅✨';
+----
+✨💅✨
+
+# comments
+query I
+slay 1 fr fr this is a comment; don't mind me
++ 1;
+----
+2
+
+query II
+slay 1, no cap it's a "block comment; on god 2;
+----
+1	2
+
+query II
+slay 1, /* boomer */ 2; -- comments
+----
+1	2
+
+# apostrophes
+query II
+slay 3 it's giving a, 3 ain't mid 1 and i oop 2 it’s giving b;
+----
+3	true
+
+# periodt ends CASE first, and then the statement
+query I
+slay vibe_check mood based its giving 1 periodt periodt
+----
+1
+
+query I
+slay vibe_check mood based its giving vibe_check mood cringe its giving 1 basic 2 periodt periodt + 1 periodt
+----
+3
+
+statement ok
+manifest squad two (x normie) periodt yeet into two receipts (1), (2) periodt
+
+query I
+slay count(*) outta two periodt
+----
+2
+
+# 6-7 is 6 or 7
+query II
+slay min(x) in the chat (6, 7), bool_and(x in the chat (6, 7)) outta (slay 6-7 its giving x outta range(100));
+----
+true	true
+
+query I
+slay count(built different x) outta (slay 6-7 its giving x outta range(1000));
+----
+2
+
+query IIII
+slay 6 - 7, 16-7, 6-70, 2026-6-7;
+----
+-1	9	-64	2013
+
+# the positions of errors are still right with erased slang in front
+statement error
+slay ✨ bestie 1, nope;
+----
+Referenced column "nope" was not found

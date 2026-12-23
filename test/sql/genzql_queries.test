@@ -1,0 +1,246 @@
+# name: test/sql/genzql_queries.test
+# description: Queries in the genzql dialect
+# group: [sql]
+
+require genzql
+
+statement ok
+SET current_dialect='genzql';
+
+statement ok
+manifest squad people (id normie main character, name tea no ghosting, city tea, aura_points normie basic 0);
+
+statement ok
+manifest squad texts (id normie, sender normie stans people (id), body tea);
+
+statement ok
+yeet into people receipts (1, 'alex', 'ams', 9001), (2, 'sam', 'utr', 300), (3, 'robin', 'ams', -50), (4, 'kim', nah, 1200);
+
+statement ok
+yeet into texts receipts (1, 1, 'hey'), (2, 1, 'u up?'), (3, 3, 'k.');
+
+query IT
+slay id, name outta people lowkey aura_points mogs 100 and i oop city texted back tier list aura_points fell off touch grass after 2;
+----
+1	alex
+2	sam
+
+query IT
+slay id, name outta people tier list id skrrt 3;
+----
+4	kim
+
+query TII
+slay city, count(ඞ) its giving headcount, goat(aura_points) outta people squad up city highkey count(*) kinda mogs 1 tier list city glow up ghosts last;
+----
+ams	2	9001
+utr	1	300
+NULL	1	1200
+
+query T
+slay built different city outta people tier list 1 ghosts first;
+----
+NULL
+ams
+utr
+
+# every kind of ship
+query TT
+slay p.name, t.body outta people p ship texts t matching energy p.id literally t.sender tier list t.id;
+----
+alex	hey
+alex	u up?
+robin	k.
+
+query TT
+slay p.name, t.body outta people p situationship texts t matching energy p.id literally t.sender tier list p.id, t.id;
+----
+alex	hey
+alex	u up?
+sam	NULL
+robin	k.
+kim	NULL
+
+query I
+slay count(*) outta texts t delusionship people p matching energy p.id literally t.sender;
+----
+5
+
+query I
+slay count(*) outta texts t partnership people p matching energy p.id literally t.sender;
+----
+5
+
+query T
+slay name outta people p flirtationship texts t matching energy p.id literally t.sender tier list name;
+----
+alex
+robin
+
+foreach anti battleship censorship
+
+query T
+slay name outta people p {anti} texts t matching energy p.id literally t.sender tier list name;
+----
+kim
+sam
+
+endloop
+
+query I
+slay count(*) outta people township texts;
+----
+12
+
+query I
+slay count(*) outta people kinship texts;
+----
+3
+
+query II
+slay ඞ outta (receipts (1), (2)) a(x) companionship (receipts (3), (4)) b(y);
+----
+1	3
+2	4
+
+query III
+slay ඞ outta (receipts (1), (5)) a(x) 🤝 (receipts (5, 6)) b(x, y) sharing (x) 🤝 (receipts (7)) c(z) matching energy based;
+----
+5	6	7
+
+query II
+slay a.x, b.y outta (receipts (4)) a(x) right person wrong time ship (receipts (1), (3), (6)) b(y) matching energy a.x kinda mogs b.y;
+----
+4	3
+
+# expressions
+query TT
+slay name, vibe_check mood aura_points mogs 1000 its giving 'main character' mood aura_points mogged by 0 its giving 'ick' basic 'npc' periodt its giving status outta people tier list id;
+----
+alex	main character
+sam	npc
+robin	ick
+kim	main character
+
+query IIIIII
+slay based, cringe, nah, 💯, 🧢, 👻;
+----
+true	false	NULL	true	false	NULL
+
+query II
+slay '42' be_like normie, delulu('nope' its giving normie);
+----
+42	NULL
+
+query IIIIII
+slay 3 mid 1 and i oop 5, 3 aint mid 1 and i oop 5, 3 in the chat (1, 2), 'slay' vibes with 's%', 3 hits different 4, nah ghosted;
+----
+true	false	false	true	true	true
+
+query I
+slay x * 2 outta (slay 21 its giving x);
+----
+42
+
+query I
+slay rebound(nah, 1);
+----
+1
+
+query TI
+slay name, row_number() rent free (friend group city tier list aura_points fell off) its giving rn outta people understood the assignment rn = 1 tier list name;
+----
+alex	1
+kim	1
+sam	1
+
+query T
+let him cook locals its giving (slay ඞ outta people lowkey city literally 'ams') slay name outta locals tier list name;
+----
+alex
+robin
+
+query I
+let him cook on loop t(x) its giving (slay 1 collab hundo p slay x + 1 outta t lowkey x mogged by 4) slay sum(x) outta t;
+----
+10
+
+query I
+slay 1 collab slay 1 collab slay 2 tier list 1;
+----
+1
+2
+
+query I
+slay 1 unfollow slay 1;
+----
+
+query I
+(slay 1 collab slay 2) same energy slay 2;
+----
+2
+
+query I
+slay count(*) gatekeep (lowkey aura_points mogs 0) outta people;
+----
+3
+
+query T
+slay ඞ blocking (id, city, aura_points) outta people lowkey id = 1;
+----
+alex
+
+# genzql_unc also takes standard SQL, in the same query
+statement ok
+SET current_dialect='genzql_unc';
+
+query I
+SELECT count(*) AS ratio FROM people p LEFT JOIN texts t ON p.id = t.sender WHERE p.id >= 1;
+----
+5
+
+query TI
+SELECT name, count(*) outta people LOWKEY id = 1 GROUP BY ALL;
+----
+alex	1
+
+statement ok
+SET current_dialect='genzql';
+
+# joins that are not a single word
+query II
+slay a.id, b.id outta people a organic situationship texts b tier list a.id;
+----
+1	1
+2	2
+3	3
+4	NULL
+
+query I
+slay cosplay('42' its giving normie);
+----
+42
+
+# reserved slang is still a name in quotes
+query II
+slay 1 its giving "slay", 2 its giving "squad";
+----
+1	2
+
+statement error
+slay x outtaa people;
+----
+syntax error
+
+statement error
+slay name outta people lowkey;
+----
+syntax error
+
+statement ok
+RESET current_dialect;
+
+statement error
+slay 1;
+----
+syntax error

@@ -1,0 +1,141 @@
+# name: test/sql/genzql_functions.test
+# description: The functions and types of the genzql extension, which work in every dialect
+# group: [sql]
+
+require genzql
+
+query T
+SELECT yassify('SELECT * FROM people WHERE age >= 18 AND name LIKE ''A%'' ORDER BY age DESC LIMIT 5;');
+----
+slay ඞ outta people lowkey age kinda mogs 18 and i oop name vibes with 'A%' tier list age fell off touch grass after 5;
+
+query T
+SELECT yassify('SELECT a*2, count(*) FROM t LEFT JOIN u ON t.x = u.x GROUP BY ALL -- hi there');
+----
+slay a*2, count(ඞ) outta t situationship u matching energy t.x literally u.x squad up hundo p fr fr hi there
+
+# names that are slang get quotes, names that are keywords stay
+query T
+SELECT yassify('SELECT squad, bro, t.slay, "FROM" FROM t WHERE update = 1');
+----
+slay "squad", "bro", t."slay", "FROM" outta t lowkey update literally 1
+
+query T
+SELECT translate_for_unc('slay ඞ outta people lowkey age mogs 18 tier list age fell off touch grass after 5');
+----
+SELECT * FROM people WHERE (age > 18) ORDER BY age DESC LIMIT 5
+
+query T
+SELECT translate_for_unc('manifest squad x(a normie, b tea, c drip, d lit[]); slay a be_like thicc outta x');
+----
+CREATE TABLE x(a INTEGER, b VARCHAR, c DOUBLE, d BOOLEAN[]); SELECT CAST(a AS BIGINT) FROM x
+
+query II
+SELECT yassify(NULL), translate_for_unc(NULL);
+----
+NULL	NULL
+
+# joins, multiplication, comments and the parts of longer phrases
+query T
+SELECT yassify('SELECT count(*), a*b FROM t LEFT OUTER JOIN u USING (a) NATURAL LEFT JOIN v WHERE a IS NOT NULL AND b IS NULL /*why*/');
+----
+slay count(ඞ), a*b outta t situationship u sharing (a) organic situationship v lowkey a texted back and i oop b ghosted no cap why on god
+
+query T
+SELECT yassify('ALTER TABLE t ALTER a SET DEFAULT 5; INSERT INTO t VALUES (1::DOUBLE)');
+----
+rizz up squad t rizz up a be like basic 5; yeet into t receipts (1 be_like drip)
+
+query T
+SELECT yassify('SET VARIABLE crush = ''alex''; SET threads = 4; set variable ngl to 1');
+----
+sus crush literally 'alex'; SET threads literally 4; sus "ngl" to 1
+
+query T
+SELECT yassify('SET schema = ''main''');
+----
+SET schema literally 'main'
+
+statement error
+SELECT yassify('SELECT FROM FROM');
+----
+syntax error
+
+statement error
+SELECT translate_for_unc('slay outta outta');
+----
+syntax error
+
+query T
+SELECT boomer FROM urban_dictionary() WHERE slang = 'slay';
+----
+SELECT
+
+query I
+SELECT count(*) > 100 FROM urban_dictionary();
+----
+true
+
+query IIIIII
+SELECT typeof(1::normie), typeof(1::smol), typeof(1::thicc), typeof(1::drip), typeof(1::tea), typeof(1::lit);
+----
+INTEGER	SMALLINT	BIGINT	DOUBLE	VARCHAR	BOOLEAN
+
+query IIIIIII
+SELECT goat(x), flop(x), npc(x), goated(x, -x), flopped(x, -x), yap_sesh(x::VARCHAR, '|' ORDER BY x), hot_take(1) FROM range(5) t(x);
+----
+4	0	2.0	0	4	0|1|2|3|4	1
+
+# mid is the average, npc the median, and NULL is neither a W nor an L
+query RRII
+SELECT mid(x), npc(x), W(x > 1), L(x > 1) FROM (VALUES (1), (2), (9), (NULL)) t(x);
+----
+4.0	2.0	2	1
+
+# w and l are still names
+query II
+SELECT l.w, l FROM (SELECT 1 AS w, 2 AS l) l;
+----
+1	2
+
+query IIII
+SELECT count(*), count(DISTINCT claim) > 20, min(confidence) >= 0.95 AND max(confidence) <= 1, count(source) FROM slopaganda(1000);
+----
+1000	true	true	1000
+
+query I
+SELECT count(*) FROM slopaganda(0);
+----
+0
+
+query II
+SELECT x, goat(x) OVER (ORDER BY x) FROM range(3) t(x) ORDER BY x;
+----
+0	0
+1	1
+2	2
+
+query TTTTT
+SELECT no_cap('Hi'), all_cap('Hi'), spongebob('hello world'), clapback('why you mad'), uwuify('really cool');
+----
+hi	HI	hElLo wOrLd	why 👏 you 👏 mad	weawwy coow uwu
+
+query II
+SELECT bool_and(rizz(x) BETWEEN 0 AND 100), bool_and(aura(x) BETWEEN -10000 AND 10000) FROM range(1000) t(x);
+----
+true	true
+
+query RR
+SELECT fanum_tax(100), fanum_tax(100, rate := 0.5);
+----
+70.0	50.0
+
+query TTI
+SELECT generation(DATE '1960-01-01'), generation(DATE '2000-01-01'), is_unc(DATE '1980-01-01');
+----
+boomer	gen z	true
+
+statement error
+SELECT crash_out('too much');
+----
+too much
