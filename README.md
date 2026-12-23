@@ -21,7 +21,7 @@ Parser Error: ok boomer. "SELECT" is cheugy, it's "slay" now
 
 | boomer | genzql | boomer | genzql |
 |---|---|---|---|
-| `SELECT` | `slay`, `💅` | `CREATE TABLE` | `manifest squad` |
+| `SELECT` | `slay`, `💅` | `CREATE TABLE` / `CREATE MACRO` | `manifest squad` / `manifest life hack` |
 | `FROM` / `WHERE` | `outta` / `lowkey` | `INSERT INTO` / `DELETE FROM` | `yeet into` / `yeet outta` |
 | `GROUP BY` / `HAVING` | `squad up` / `highkey` | `VALUES` / `RETURNING` | `receipts` / `spill` |
 | `ORDER BY` | `tier list` | `UPDATE t SET` | `glow up t be like` |
