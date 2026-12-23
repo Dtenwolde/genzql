@@ -42,6 +42,41 @@ LOAD './genzql.duckdb_extension';
 
 Paste the queries below one by one, or run all of them with `.read showcase.sql`.
 
+## Cheat sheet
+
+`slay ඞ outta urban_dictionary()` lists everything.
+
+| boomer | genzql | boomer | genzql |
+|---|---|---|---|
+| `SELECT` | `slay`, `💅` | `CREATE TABLE` | `manifest squad` |
+| `FROM` / `WHERE` | `outta` / `lowkey` | `INSERT INTO` / `DELETE FROM` | `yeet into` / `yeet outta` |
+| `GROUP BY` / `HAVING` | `squad up` / `highkey` | `VALUES` / `RETURNING` | `receipts` / `spill` |
+| `ORDER BY` | `tier list` | `UPDATE t SET` | `glow up t be like` |
+| `DESC` / `ASC` | `fell off` / `glow up` | `DROP TABLE` / `TRUNCATE` | `cancel squad` / `ate` |
+| `LIMIT` | `touch grass after` | `PRIMARY KEY` | `main character` |
+| `AS` | `its giving` | `BEGIN` / `COMMIT` / `ROLLBACK` | `soft launch` / `hard launch` / `nvm` |
+| `WITH` | `let him cook` | `CAST` / `TRY_CAST` | `cosplay` / `delulu` |
+| `=` / `>` / `<` | `literally` / `mogs` / `mogged by` | `IS NULL` / `IS NOT NULL` | `ghosted` / `texted back` |
+| `AND` / `OR` / `NOT` | `and i oop` / `orrr` / `aint` | `LIKE` / `BETWEEN` / `IN` | `vibes with` / `mid` / `in the chat` |
+| `TRUE` / `FALSE` | `based` / `cringe` | `SHOW TABLES` | `who all over there` |
+| `NULL` | `nah` | `DESCRIBE` / `SUMMARIZE` | `spill the tea on` / `tldr` |
+
+| join | genzql | join | genzql |
+|---|---|---|---|
+| `JOIN` | `ship`, `🤝` | `SEMI JOIN` | `flirtationship` |
+| `LEFT JOIN` | `situationship` | `ANTI JOIN` | `battleship` |
+| `RIGHT JOIN` | `delusionship` | `CROSS JOIN` | `township` |
+| `FULL JOIN` | `partnership` | `ASOF JOIN` | `right person wrong time ship` |
+
+| what | genzql |
+|---|---|
+| Types | `normie` (INTEGER), `smol` (SMALLINT), `thicc` (BIGINT), `drip` (DOUBLE), `tea` (VARCHAR), `lit` (BOOLEAN) |
+| Aggregates | `goat` (max), `flop` (min), `mid` (avg), `npc` (median), `goated` (arg_max), `flopped` (arg_min), `yap_sesh` (string_agg), `hot_take` (any_value), `W(x)` and `L(x)` (how often `x` is true and false) |
+| Functions | `rizz`, `aura`, `fanum_tax`, `generation`, `is_unc`, `no_cap`, `all_cap`, `spongebob`, `clapback`, `uwuify`, `crash_out` |
+| Comments | `fr fr` until the end of the line, `no cap ... on god` for a block |
+| Ignored | `bestie`, `bruh`, `ngl`, `fr`, `ong`, `deadass`, `huss huss huss`, ... and decorative emojis |
+| Variables | `sus x = 5` sets one, `getvariable('x')` reads it |
+
 ## Your first queries
 
 **Manifest a squad** (`CREATE TABLE`) and **yeet some people into it** (`INSERT INTO`):
@@ -194,41 +229,6 @@ a line with a semicolon in it, so there it is `periodt;`:
 ```sql
 slay 'no notes' its giving review periodt;
 ```
-
-## Cheat sheet
-
-`slay ඞ outta urban_dictionary()` lists everything.
-
-| boomer | genzql | boomer | genzql |
-|---|---|---|---|
-| `SELECT` | `slay`, `💅` | `CREATE TABLE` | `manifest squad` |
-| `FROM` / `WHERE` | `outta` / `lowkey` | `INSERT INTO` / `DELETE FROM` | `yeet into` / `yeet outta` |
-| `GROUP BY` / `HAVING` | `squad up` / `highkey` | `VALUES` / `RETURNING` | `receipts` / `spill` |
-| `ORDER BY` | `tier list` | `UPDATE t SET` | `glow up t be like` |
-| `DESC` / `ASC` | `fell off` / `glow up` | `DROP TABLE` / `TRUNCATE` | `cancel squad` / `ate` |
-| `LIMIT` | `touch grass after` | `PRIMARY KEY` | `main character` |
-| `AS` | `its giving` | `BEGIN` / `COMMIT` / `ROLLBACK` | `soft launch` / `hard launch` / `nvm` |
-| `WITH` | `let him cook` | `CAST` / `TRY_CAST` | `cosplay` / `delulu` |
-| `=` / `>` / `<` | `literally` / `mogs` / `mogged by` | `IS NULL` / `IS NOT NULL` | `ghosted` / `texted back` |
-| `AND` / `OR` / `NOT` | `and i oop` / `orrr` / `aint` | `LIKE` / `BETWEEN` / `IN` | `vibes with` / `mid` / `in the chat` |
-| `TRUE` / `FALSE` | `based` / `cringe` | `SHOW TABLES` | `who all over there` |
-| `NULL` | `nah` | `DESCRIBE` / `SUMMARIZE` | `spill the tea on` / `tldr` |
-
-| join | genzql | join | genzql |
-|---|---|---|---|
-| `JOIN` | `ship`, `🤝` | `SEMI JOIN` | `flirtationship` |
-| `LEFT JOIN` | `situationship` | `ANTI JOIN` | `battleship` |
-| `RIGHT JOIN` | `delusionship` | `CROSS JOIN` | `township` |
-| `FULL JOIN` | `partnership` | `ASOF JOIN` | `right person wrong time ship` |
-
-| what | genzql |
-|---|---|
-| Types | `normie` (INTEGER), `smol` (SMALLINT), `thicc` (BIGINT), `drip` (DOUBLE), `tea` (VARCHAR), `lit` (BOOLEAN) |
-| Aggregates | `goat` (max), `flop` (min), `mid` (avg), `npc` (median), `goated` (arg_max), `flopped` (arg_min), `yap_sesh` (string_agg), `hot_take` (any_value), `W(x)` and `L(x)` (how often `x` is true and false) |
-| Functions | `rizz`, `aura`, `fanum_tax`, `generation`, `is_unc`, `no_cap`, `all_cap`, `spongebob`, `clapback`, `uwuify`, `crash_out` |
-| Comments | `fr fr` until the end of the line, `no cap ... on god` for a block |
-| Ignored | `bestie`, `bruh`, `ngl`, `fr`, `ong`, `deadass`, `huss huss huss`, ... and decorative emojis |
-| Variables | `sus x = 5` sets one, `getvariable('x')` reads it |
 
 ## Good to know
 
