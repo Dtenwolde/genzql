@@ -15,33 +15,6 @@ SELECT name FROM besties;
 Parser Error: ok boomer. "SELECT" is cheugy, it's "slay" now
 ```
 
-## Run it
-
-You need CMake, Ninja and a C++ compiler:
-
-```bash
-git clone --recurse-submodules https://github.com/Dtenwolde/genzql.git
-cd genzql
-GEN=ninja make
-./build/release/duckdb
-```
-
-This compiles all of DuckDB, so go touch grass for a bit. The shell comes with the extension, so you only have to turn
-it on:
-
-```sql
-SET current_dialect = 'genzql';
-```
-
-Did somebody send you `genzql.duckdb_extension`? Then you can skip the build. Start
-[DuckDB v2.0.1](https://duckdb.org/docs/installation) with `duckdb -unsigned` and load it first:
-
-```
-LOAD './genzql.duckdb_extension';
-```
-
-Paste the queries below one by one, or run all of them with `.read showcase.sql`.
-
 ## Cheat sheet
 
 `slay ඞ outta urban_dictionary()` lists everything.
@@ -229,6 +202,33 @@ a line with a semicolon in it, so there it is `periodt;`:
 ```sql
 slay 'no notes' its giving review periodt;
 ```
+
+## Run it
+
+You need CMake, Ninja and a C++ compiler:
+
+```bash
+git clone --recurse-submodules https://github.com/Dtenwolde/genzql.git
+cd genzql
+GEN=ninja make
+./build/release/duckdb
+```
+
+This compiles all of DuckDB, so go touch grass for a bit. The shell comes with the extension, so you only have to turn
+it on:
+
+```sql
+SET current_dialect = 'genzql';
+```
+
+Did somebody send you `genzql.duckdb_extension`? Then you can skip the build. Start
+[DuckDB v2.0.1](https://duckdb.org/docs/installation) with `duckdb -unsigned` and load it first:
+
+```
+LOAD './genzql.duckdb_extension';
+```
+
+Paste the queries above one by one, or run all of them with `.read showcase.sql`.
 
 ## Good to know
 
